@@ -9,6 +9,8 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 declare global {
   var prisma: PrismaClient | undefined;
+  // worker.ts が応答のあとに解放できるよう、表は globalThis に置く
+  var __prismaRequestClients: WeakMap<object, PrismaClient> | undefined;
 }
 
 const createClient = (connectionString: string) =>
@@ -17,7 +19,9 @@ const createClient = (connectionString: string) =>
     log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
   });
 
-const perRequestClients = new WeakMap<object, PrismaClient>();
+// リクエストごとのクライアントは worker.ts が応答のあとに $disconnect() する。しないと wasm のクエリエンジンの
+// メモリ（1 個 約 0.8MB）が積み上がり、Worker がメモリの上限で落ちる（2026-12-03 に戯曲図書館で起きた障害と同じ作り）
+const perRequestClients = (globalThis.__prismaRequestClients ??= new WeakMap<object, PrismaClient>());
 
 const resolveClient = (): PrismaClient => {
   let cf: ReturnType<typeof getCloudflareContext> | undefined;
