@@ -18,6 +18,17 @@ import { HomePopular } from "@/components/home/home-popular";
 import { HomeSidebar } from "@/components/home/home-sidebar";
 import { Landing } from "@/components/home/landing";
 
+// クエリの数字は Prisma に渡す前に Int4 に収まる範囲へ切る（負・NaN・巨大な値で 500 にしない）
+const MAX_PAGE = 10000;
+const MAX_DURATION_MINUTES = 1000;
+const MAX_CAST = 1000;
+
+function parseLimit(value: string | undefined, max: number): number | undefined {
+  const n = parseInt(value || "", 10);
+  if (!Number.isFinite(n) || n < 1) return undefined;
+  return Math.min(n, max);
+}
+
 export default async function HomePage({
   searchParams,
 }: {
@@ -62,12 +73,12 @@ export default async function HomePage({
     getPlays({
       search: params.q,
       genreSlug: params.genre,
-      maxDuration: params.duration ? parseInt(params.duration) : undefined,
-      maxCast: params.cast ? parseInt(params.cast) : undefined,
+      maxDuration: parseLimit(params.duration, MAX_DURATION_MINUTES),
+      maxCast: parseLimit(params.cast, MAX_CAST),
       sortBy:
         (params.sort as "newest" | "views" | "rating" | "downloads") ||
         "newest",
-      page: params.page ? parseInt(params.page) : 1,
+      page: Math.min(MAX_PAGE, Math.max(1, parseInt(params.page || "1", 10) || 1)),
     }),
     getPlays({ sortBy: "views", perPage: 10 }),
     getPlays({ sortBy: "newest", perPage: 6 }),
