@@ -133,8 +133,8 @@ export default function TermsPage() {
           </p>
           <p className="mt-2">
             メール:{" "}
-            <a href="mailto:ichiryo108@gmail.com" className="text-blue-600 hover:underline">
-              ichiryo108@gmail.com
+            <a href="mailto:support@gikyokutosyokan.com" className="text-blue-600 hover:underline">
+              support@gikyokutosyokan.com
             </a>
           </p>
         </section>
