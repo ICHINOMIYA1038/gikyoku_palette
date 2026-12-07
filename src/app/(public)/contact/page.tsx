@@ -17,10 +17,10 @@ export default function ContactPage() {
         <div className="bg-gray-50 rounded-lg p-6">
           <p className="text-sm text-gray-500 mb-1">メールアドレス</p>
           <a
-            href="mailto:ichiryo108@gmail.com"
+            href="mailto:support@gikyokutosyokan.com"
             className="text-lg font-medium text-blue-600 hover:text-blue-800"
           >
-            ichiryo108@gmail.com
+            support@gikyokutosyokan.com
           </a>
         </div>
 
