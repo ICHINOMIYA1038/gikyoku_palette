@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Noto_Sans_JP, Shippori_Mincho } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
+import { RevisionNoticeBar } from "@/components/notice/revision-notice";
 import { Footer } from "@/components/layout/footer";
 
 export const dynamic = "force-dynamic";
@@ -56,6 +57,7 @@ export default function RootLayout({
       >
         <div className="flex min-h-screen flex-col">
           <Header />
+          <RevisionNoticeBar />
           <main className="flex-1">{children}</main>
           <Footer />
         </div>
