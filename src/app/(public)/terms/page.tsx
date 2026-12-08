@@ -1,3 +1,4 @@
+import { RevisionBox } from "@/components/notice/revision-notice";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -9,6 +10,14 @@ export default function TermsPage() {
     <div className="max-w-3xl mx-auto py-12 px-4">
       <h1 className="text-2xl font-bold mb-2">利用規約</h1>
       <p className="text-sm text-gray-500 mb-8">最終更新日: 2026年4月29日</p>
+
+      <RevisionBox
+        items={[
+          { where: "第3条（ユーザー登録）", text: "登録は戯曲 ID（戯曲図書館の共通アカウント）で行います。戯曲 ID の取り扱いは、戯曲図書館の利用規約とプライバシーポリシーに従います。" },
+          { where: "第4条（作品の投稿・公開）", text: "「戯曲エディタから投稿された作品は、投稿の操作をした時点の本文の写しです。本サービスが戯曲エディタの原稿そのものを読み取ることはありません。」を加えます。" },
+          { where: "第5条（上演許可）", text: "「許可証（PDF）が発行されます」を「許可証が発行されます。許可証は、本サービスの画面で表示し、印刷できます」に改めます。" },
+        ]}
+      />
 
       <div className="space-y-8 text-gray-700 leading-relaxed">
         <section>

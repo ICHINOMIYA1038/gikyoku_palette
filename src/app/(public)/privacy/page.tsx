@@ -1,3 +1,4 @@
+import { RevisionBox } from "@/components/notice/revision-notice";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -9,6 +10,16 @@ export default function PrivacyPage() {
     <div className="max-w-3xl mx-auto py-12 px-4">
       <h1 className="text-2xl font-bold mb-2">プライバシーポリシー</h1>
       <p className="text-sm text-gray-500 mb-8">最終更新日: 2026年4月29日</p>
+
+      <RevisionBox
+        items={[
+          { where: "1.（1）アカウント登録時に取得する情報", text: "戯曲 ID（戯曲図書館の共通アカウント。Google アカウントなどでログインします）を通じて、表示名・メールアドレス・プロフィール画像を受け取ります。戯曲 ID で扱う情報は、戯曲図書館のプライバシーポリシーに従います。" },
+          { where: "2. 情報の利用目的", text: "「決済処理の実行」を「上演料の振込の報告および入金の確認の記録」に改めます（本サービスは上演料の決済を行いません。利用規約 第6条）。また「投稿された作品の閲覧数・ダウンロード数・上演許可の申請数の、投稿者への表示（本サービスおよび戯曲エディタの画面）」を加えます。" },
+          { where: "3. 第三者サービスとの連携", text: "Cloudflare（配信、データとファイルの保存）、Supabase（戯曲 ID のログイン）、Slack（運営者への通知。送るのは、作品の題名、投稿者の表示名、作品のページの URL に限られます）に改めます。Google OAuth と Amazon S3 は使わなくなります。" },
+          { where: "3の2. 外国にある第三者への保存の委託（新設）", text: "本サービスのデータは、米国の Cloudflare, Inc. が提供するサービスに保存します。運営者が同社に委託するのは、データの保存と配信だけです。同社が講じている個人情報の保護のための措置は、同社のプライバシーポリシーでご確認いただけます。米国の個人情報の保護に関する制度は、個人情報保護委員会の「外国における個人情報の保護に関する制度等の調査」（https://www.ppc.go.jp/personalinfo/legal/kaiseihogohou/ ）でご確認いただけます。" },
+          { where: "6. データの保存期間", text: "「2026年12月22日にデータの保存先を移しました。移す前の保存先（Supabase・Amazon S3）に残る写しは、移した日から 30 日以内に削除します。」を加えます。" },
+        ]}
+      />
 
       <div className="space-y-8 text-gray-700 leading-relaxed">
         <section>
