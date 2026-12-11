@@ -9,7 +9,7 @@ export default function PrivacyPage() {
   return (
     <div className="max-w-3xl mx-auto py-12 px-4">
       <h1 className="text-2xl font-bold mb-2">プライバシーポリシー</h1>
-      <p className="text-sm text-gray-500 mb-8">最終更新日: 2026年4月29日</p>
+      <p className="text-sm text-gray-500 mb-8">最終更新日: 2026年12月12日</p>
 
       <RevisionBox
         items={[
@@ -65,12 +65,14 @@ export default function PrivacyPage() {
             <li>本サービスの提供、運営、改善</li>
             <li>ユーザーの認証およびアカウント管理</li>
             <li>上演許可の申請・管理・許可証の発行</li>
-            <li>決済処理の実行</li>
             <li>ユーザーへのお知らせ・通知の送信</li>
             <li>利用状況の分析およびサービス改善</li>
             <li>不正利用の検知・防止</li>
             <li>お問い合わせへの対応</li>
           </ul>
+          <p className="mt-3">
+            メッセージ機能でやり取りされた内容は、利用者どうしの通信として扱います。運営者が中身を見たり、分析や広告に使ったりすることはありません。ただし、通報を受けたとき、法令にもとづく求めがあったとき、利用者の生命・身体・財産を守るためにやむを得ないときは、必要な範囲で確かめることがあります。
+          </p>
         </section>
 
         <section>
